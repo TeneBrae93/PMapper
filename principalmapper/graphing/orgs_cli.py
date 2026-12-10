@@ -99,7 +99,7 @@ def process_arguments(parsed_args: Namespace):
             return 64
 
         # get the botocore session and go to work creating the OrganizationTree obj
-        session = botocore_tools.get_session(parsed_args.profile)
+        session = botocore_tools.get_session(parsed_args.profile, region=parsed_args.region)
         org_tree = get_organizations_data(session)
         logger.info('Generated initial organization data for {}'.format(org_tree.org_id))
 

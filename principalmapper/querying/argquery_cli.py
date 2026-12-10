@@ -99,7 +99,7 @@ def process_arguments(parsed_args: Namespace):
     matching expectations set by /usr/include/sysexits.h for command-line utilities."""
 
     if parsed_args.account is None:
-        session = botocore_tools.get_session(parsed_args.profile)
+        session = botocore_tools.get_session(parsed_args.profile, region=parsed_args.region)
     else:
         session = None
     graph = graph_actions.get_existing_graph(session, parsed_args.account)

@@ -1,18 +1,45 @@
 # Ignore Python artifacts
-*.swp
-*.pyc
+*.py[cod]
+__pycache__/
+*.egg-info/
+build/
+dist/
+.eggs/
 
-# Ignore image artifacts
+# Ignore test/coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ignore local environment and credentials
+.env
+.env.*
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Ignore virtual environments
+/venv*
+.venv*
+.tox/
+
+# Ignore generated graph/visualization output
+*.dot
+*.graphml
 *.png
 *.svg
-*.dot
 
-# Ignore temp files created by gedit
+# ...but keep the example images that ship with the docs
+!examples/*.png
+!examples/*.svg
 
+# Ignore OS and editor junk
+.DS_Store
+Thumbs.db
+*.swp
 *~
-
-# Ignore .idea files
 *.idea*
-
-# Ignore venv
-/venv*

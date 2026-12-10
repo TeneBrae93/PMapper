@@ -90,6 +90,16 @@ Note the use of `--profile`, which should behave the same as the AWS CLI. Also, 
 `query`/`argquery`/`visualize` use an `--account` arg which just shortcuts around checking which account to work 
 with (otherwise PMapper makes an API call to determine that).
 
+To limit PMapper to a single region instead of checking all regions, use `--region`:
+
+```bash
+# Create a graph using data from us-east-1 only
+pmapper --profile skywalker --region us-east-1 graph create
+```
+
+For finer-grained control (multiple regions, or exclusions), `pmapper graph create` also accepts 
+`--include-regions`/`--exclude-regions`.
+
 Here's an example of the visualization:
 
 ![](examples/example-viz.png)

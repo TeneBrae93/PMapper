@@ -137,9 +137,9 @@ def process_arguments(parsed_args: Namespace):
 
         # need to know account ID to search potential SCPs
         if parsed_args.localstack_endpoint is not None:
-            session = botocore_tools.get_session(parsed_args.profile, {'endpoint_url': parsed_args.localstack_endpoint})
+            session = botocore_tools.get_session(parsed_args.profile, {'endpoint_url': parsed_args.localstack_endpoint}, region=parsed_args.region)
         else:
-            session = botocore_tools.get_session(parsed_args.profile)
+            session = botocore_tools.get_session(parsed_args.profile, region=parsed_args.region)
 
         scps = None
         if not parsed_args.ignore_orgs:
@@ -176,14 +176,22 @@ def process_arguments(parsed_args: Namespace):
         else:
             client_args_map = None
 
-        graph = graph_actions.create_new_graph(session, service_list, parsed_args.include_regions,
-                                               parsed_args.exclude_regions, scps, client_args_map)
+        # if a region was specified at the top level, use it to limit the gathering process,
+        # unless the user already gave --include-regions or --exclude-regions
+        region_allow_list = parsed_args.include_regions
+        region_deny_list = parsed_args.exclude_regions
+        if parsed_args.region is not None and region_allow_list is None and region_deny_list is None:
+            region_allow_list = [parsed_args.region]
+            logger.debug('Using region allow-list from --region argument: {}'.format(region_allow_list))
+
+        graph = graph_actions.create_new_graph(session, service_list, region_allow_list,
+                                               region_deny_list, scps, client_args_map)
         graph_actions.print_graph_data(graph)
         graph.store_graph_as_json(os.path.join(get_storage_root(), graph.metadata['account_id']))
 
     elif parsed_args.picked_graph_cmd == 'display':
         if parsed_args.account is None:
-            session = botocore_tools.get_session(parsed_args.profile)
+            session = botocore_tools.get_session(parsed_args.profile, region=parsed_args.region)
         else:
             session = None
 

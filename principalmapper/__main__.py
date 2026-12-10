@@ -45,6 +45,12 @@ def main() -> int:
         help='When running offline operations, this parameter determines which account to act against.'
     )
     argument_parser.add_argument(
+        '--region',
+        help='The AWS region to use for API calls and to pull data from, instead of checking all regions. '
+             'For example: --region us-east-1. For finer-grained control, use the --include-regions / '
+             '--exclude-regions arguments of the `graph create` subcommand.'
+    )
+    argument_parser.add_argument(
         '--debug',
         action='store_true',
         help='Produces debug-level output of the underlying Principal Mapper library during execution.'

@@ -24,7 +24,7 @@ import botocore.session
 logger = logging.getLogger(__name__)
 
 
-def get_session(profile_arg: Optional[str], stsargs: Optional[dict] = None) -> botocore.session.Session:
+def get_session(profile_arg: Optional[str], stsargs: Optional[dict] = None, region: Optional[str] = None) -> botocore.session.Session:
     """Returns a botocore Session object taking into consideration Env-vars, etc.
 
     Tries to follow order from: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html
@@ -34,6 +34,11 @@ def get_session(profile_arg: Optional[str], stsargs: Optional[dict] = None) -> b
         result = botocore.session.Session(profile=profile_arg)
     else:  # pull from environment vars / metadata
         result = botocore.session.get_session()
+
+    # command-line args (--region): set the region on the session so all clients created
+    # from it (including the STS client below) target the given region
+    if region is not None:
+        result.set_config_variable('region', region)
 
     # handles args for creating the STS client
     if stsargs is None:
