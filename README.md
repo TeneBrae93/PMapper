@@ -1,3 +1,6 @@
+### Tyler Fork
+This adds a flag for --regions because when PMapper tries all the regions it tends to fail/freeze.
+
 # Principal Mapper
 
 Principal Mapper (PMapper) is a script and library for identifying risks in the configuration of AWS Identity and 
